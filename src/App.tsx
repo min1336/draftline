@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import type { Dataset, Filters } from "./data/types";
-import { indexDataset } from "./data/dataset";
+import { indexDataset, num } from "./data/dataset";
 import { buildTeamProfile } from "./engine/stats";
 import { newDraft, replayGame, type DraftState } from "./engine/draft";
 import { DraftRoom } from "./components/DraftRoom";
@@ -164,7 +164,7 @@ export default function App() {
         </nav>
 
         <div className="data-badge" title={ds.source.name}>
-          <strong>{ds.counts.games.toLocaleString()}</strong>
+          <strong>{num(ds.counts.games)}</strong>
           <span>GRID drafts</span>
           <em>
             {ds.counts.from.slice(0, 7)} → {ds.counts.to.slice(0, 7)}

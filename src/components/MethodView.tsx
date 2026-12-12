@@ -1,5 +1,5 @@
 import type { DatasetIndex } from "../data/dataset";
-import { pct } from "../data/dataset";
+import { num, pct } from "../data/dataset";
 import { SectionTitle } from "./ui";
 
 export function MethodView({ idx }: { idx: DatasetIndex }) {
@@ -10,7 +10,7 @@ export function MethodView({ idx }: { idx: DatasetIndex }) {
     <div className="method">
       <header className="method-head">
         <div className="kicker">Method & model card</div>
-        <h1>How Draftline turns {ds.counts.games.toLocaleString()} drafts into a decision</h1>
+        <h1>How Draftline turns {num(ds.counts.games)} drafts into a decision</h1>
         <p className="muted">
           Everything below is computed from the official GRID League of Legends fight feed shipped for this hackathon:
           {" "}
@@ -41,7 +41,7 @@ export function MethodView({ idx }: { idx: DatasetIndex }) {
             </li>
           </ol>
           <p className="muted small">
-            Accepted: {ds.validation.gamesWithTenBansAndTenPicks.toLocaleString()} games. Rejected feeds are counted by
+            Accepted: {num(ds.validation.gamesWithTenBansAndTenPicks)} games. Rejected feeds are counted by
             reason and never silently dropped.
           </p>
         </article>
@@ -50,13 +50,13 @@ export function MethodView({ idx }: { idx: DatasetIndex }) {
           <SectionTitle hint="unsupervised">2 · Infer roles</SectionTitle>
           <p>
             The feed has no role column. Every professional line-up still has exactly one champion per role, so the
-            champion-to-role table is recovered by an EM-style solver over all {ds.validation.teamsChecked.toLocaleString()}{" "}
+            champion-to-role table is recovered by an EM-style solver over all {num(ds.validation.teamsChecked)}{" "}
             line-ups: each line-up picks the permutation of roles that best matches the current table, then the table is
             re-estimated from those assignments, for twelve rounds.
           </p>
           <p className="muted small">
-            {ds.validation.teamsWithFiveDistinctRoles.toLocaleString()} of{" "}
-            {ds.validation.teamsChecked.toLocaleString()} line-ups ({pct(ds.validation.roleCoverage ?? 0, 1)}) admit a
+            {num(ds.validation.teamsWithFiveDistinctRoles)} of{" "}
+            {num(ds.validation.teamsChecked)} line-ups ({pct(ds.validation.roleCoverage ?? 0, 1)}) admit a
             perfect five-role assignment with the resulting table; the rest are genuine flex drafts.
           </p>
         </article>
@@ -110,8 +110,8 @@ a = ${m.coefficients.intercept}   b = ${m.coefficients.team}   c = ${m.coefficie
               </tr>
               <tr>
                 <td>Games</td>
-                <td className="num">{m.n.toLocaleString()}</td>
-                <td className="num">{m.baseline.n.toLocaleString()}</td>
+                <td className="num">{num(m.n)}</td>
+                <td className="num">{num(m.baseline.n)}</td>
               </tr>
             </tbody>
           </table>
@@ -170,7 +170,7 @@ python3 tools/build_dataset.py --games work/games.jsonl \\
 npm ci && npm run verify`}
           </pre>
           <p className="muted small">
-            Aggregates are {Math.round(JSON.stringify(ds).length / 1024)} KB of JSON; the raw feeds stay outside the
+            Aggregates are {Math.round(JSON.stringify(ds).length / 1024).toLocaleString('en-US')} KB of JSON; the raw feeds stay outside the
             repository. The build is deterministic apart from the shuffle seed used for cross-validation.
           </p>
         </article>

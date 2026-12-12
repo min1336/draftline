@@ -10,6 +10,8 @@ tells you which role runs out first.
 Built for **Cloud9 × JetBrains: Sky's The Limit Hackathon 2026 — Category 2 (LoL: Macro
 Scouting & Draft Management System)**.
 
+**Live demo:** https://draftline-six-jet.vercel.app/ — no login, no API key.
+
 ---
 
 ## The problem
@@ -55,7 +57,7 @@ counted and reported, never silently dropped (`tools/extract_grid.py` prints the
 tally).
 
 The feeds are licensed for hackathon use and may not be redistributed. This repository
-therefore ships **aggregates only** (`public/data/dataset.json`, ~600 KB): counts, ratings,
+therefore ships **aggregates only** (`public/data/dataset.json`, ~640 KB): counts, ratings,
 inferred roles and model coefficients. The raw `.jsonl.zst` files stay outside the repository
 and are read by the build scripts from `../stl-hackathon-2026-grid-starter`.
 
@@ -70,7 +72,7 @@ GRID feeds (745 × .jsonl.zst)
 work/games.jsonl                 1,705 validated games (never committed)
    │  tools/build_dataset.py     normalise teams → attach players → infer roles → fit model
    ▼
-public/data/dataset.json          ~600 KB of aggregates
+public/data/dataset.json          ~640 KB of aggregates
    │  src/engine/*               pure TypeScript: draft rules, scouting, model, series plan
    ▼
 React UI                          static build, deployable anywhere

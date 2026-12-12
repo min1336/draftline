@@ -1,6 +1,6 @@
 import type { Role, TeamProfile } from "../data/types";
 import type { DatasetIndex } from "../data/dataset";
-import { ROLE_LABEL, pct, signed } from "../data/dataset";
+import { ROLE_LABEL, num, pct, signed } from "../data/dataset";
 import type { DraftAction, DraftState, DraftStep } from "./draft";
 import { canPlay, currentStep } from "./draft";
 import { bestOpenRole, openRoles, ourProbability } from "./model";
@@ -112,7 +112,7 @@ export function suggestions(
           text: `${mine.player} plays it in ${pct(mine.share)} of his picks (${mine.games} games)`,
         });
       }
-      if (meta > 0.05) reasons.push({ kind: "meta", text: `Presence ${pct(meta)} across ${idx.ds.games.length} games` });
+      if (meta > 0.05) reasons.push({ kind: "meta", text: `Presence ${pct(meta)} across ${num(idx.ds.games.length)} games` });
       if (Math.abs(edge) >= 0.1) reasons.push({ kind: "impact", text: `Model draft impact ${signed(edge)} pts` });
       if (info.flex >= 0.25) reasons.push({ kind: "flex", text: `Flex pick · ${pct(info.flex)} played off-role` });
       if (reasons.length < 2) reasons.push({ kind: "role", text: `Fills ${ROLE_LABEL[role]} without spending depth` });
@@ -138,7 +138,7 @@ export function suggestions(
         });
       }
       if (theirFirst > 0) reasons.push({ kind: "contest", text: `Their first pick ${theirFirst} times` });
-      if (meta > 0.08) reasons.push({ kind: "meta", text: `Presence ${pct(meta)} across ${idx.ds.games.length} games` });
+      if (meta > 0.08) reasons.push({ kind: "meta", text: `Presence ${pct(meta)} across ${num(idx.ds.games.length)} games` });
       if (ourInterest > 0.08) reasons.push({ kind: "pool", text: `Careful: our ${pct(ourInterest)} usage on it` });
       if (reasons.length === 0) reasons.push({ kind: "meta", text: "Low sample — meta prior only" });
     }

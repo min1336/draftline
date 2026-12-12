@@ -104,7 +104,7 @@ series planner is sound.
 
 ## Aggregates that ship
 
-`public/data/dataset.json` (~600 KB):
+`public/data/dataset.json` (~640 KB):
 
 - `games[]`: champion indices for bans and picks, side, winner, patch, event, date, duration,
   player id per pick.

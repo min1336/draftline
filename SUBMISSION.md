@@ -102,7 +102,7 @@ calibration, and the limitations — in the product, not only in the repo.
 - A 20-step board that can replay any recorded draft exactly — the unit suite asserts it on 40
   games.
 - Every rate in the UI carries its denominator, and thin samples are marked instead of hidden.
-- One static build, no backend, 87 KB of gzipped JavaScript plus a 600 KB aggregate data file.
+- One static build, no backend, 87 KB of gzipped JavaScript plus a 640 KB aggregate data file.
 
 ## What we learned
 
@@ -128,7 +128,7 @@ showing what they do not know.
 
 | Field | Value |
 | --- | --- |
-| Working project (website) | `<LIVE_URL>` |
+| Working project (website) | https://draftline-six-jet.vercel.app/ |
 | Code repository | `<REPO_URL>` (public, MIT, `LICENSE` at root) |
 | Demo video (≤ 3 min, YouTube) | `<VIDEO_URL>` |
 | Category | Category 2 (LoL): Macro Scouting & Draft Management System |
@@ -139,8 +139,8 @@ showing what they do not know.
 
 ## Judge testing notes
 
-- The app opens on **Cloud9 Kia vs FlyQuest**. Change the opponent in the top bar to any of the
-  45 teams in the sample.
+- The app opens on **Cloud9 Kia vs Team Liquid**. Change the opponent in the top bar to any
+  of the 45 teams in the sample (T1, Gen.G, G2, Karmine Corp, …).
 - Press **Browse** or type in the search field to draft. **Simulate their turn** plays the
   opponent's most likely move from their own data.
 - **Replay → Real game…** loads a recorded draft from the feed; pick any entry.

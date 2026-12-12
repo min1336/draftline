@@ -32,7 +32,11 @@ export function Suggestions({
           <div className="kicker">{set.side === "ours" ? "Our turn" : "Their turn"} · {set.kind}</div>
           <h3>{set.title}</h3>
         </div>
-        <span className="muted small">{set.note}</span>
+        <span className="muted small">
+          {set.items.length > 0 && set.side === "theirs" && set.items.every((i) => i.samples === 0)
+            ? "No games in this filter — projection falls back to meta presence."
+            : set.note}
+        </span>
       </div>
 
       <ol className="suggest-list" data-testid="suggestion-list">

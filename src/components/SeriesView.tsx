@@ -48,6 +48,12 @@ export function SeriesView({
         </div>
       </header>
 
+      {plan.roles.length === 0 && (
+        <p className="warnings" data-testid="series-empty">
+          No games match this filter — widen the event, patch or window filter to plan a series.
+        </p>
+      )}
+
       {plan.warnings.length > 0 ? (
         <ul className="warnings" data-testid="series-warnings">
           {plan.warnings.map((w) => (

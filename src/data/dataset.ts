@@ -78,6 +78,10 @@ export function patchLabel(idx: DatasetIndex, p: number): string {
   return idx.ds.patches[p] ?? String(p);
 }
 
+export function num(value: number): string {
+  return value.toLocaleString("en-US");
+}
+
 export function pct(value: number, digits = 0): string {
   return `${(value * 100).toFixed(digits)}%`;
 }
