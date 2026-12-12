@@ -1,0 +1,11 @@
+node_modules/
+dist/
+work/
+*.zst
+*.jsonl
+stl-hackathon-2026-grid-starter/
+.env
+.DS_Store
+test-results/
+playwright-report/
+*.log

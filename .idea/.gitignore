@@ -1,0 +1,6 @@
+workspace.xml
+usage.statistics.xml
+shelf/
+httpRequests/
+sqlDataSources.xml
+dataSources.local.xml

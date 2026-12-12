@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ProjectCodeStyleConfiguration">
+    <code_scheme name="Project" version="173">
+      <option name="AUTODETECT_INDENTS" value="false" />
+      <option name="OTHER_INDENT_OPTIONS">
+        <value>
+          <option name="INDENT_SIZE" value="2" />
+          <option name="CONTINUATION_INDENT_SIZE" value="2" />
+          <option name="TAB_SIZE" value="2" />
+          <option name="USE_TAB_CHARACTER" value="false" />
+        </value>
+      </option>
+      <TypeScriptCodeStyleSettings version="0">
+        <option name="USE_DOUBLE_QUOTES" value="true" />
+        <option name="FORCE_SEMICOLON_STYLE" value="true" />
+        <option name="SPACE_BEFORE_FUNCTION_LEFT_PARENTH" value="false" />
+        <option name="REFORMAT_C_STYLE_COMMENTS" value="false" />
+        <option name="IMPORT_SORT_MEMBERS" value="true" />
+      </TypeScriptCodeStyleSettings>
+      <codeStyleSettings language="JavaScript">
+        <option name="INDENT_SIZE" value="2" />
+        <option name="TAB_SIZE" value="2" />
+        <option name="USE_DOUBLE_QUOTES" value="true" />
+        <option name="FORCE_SEMICOLON_STYLE" value="true" />
+        <option name="SPACE_BEFORE_FUNCTION_LEFT_PARENTH" value="false" />
+      </codeStyleSettings>
+      <codeStyleSettings language="CSS">
+        <option name="INDENT_SIZE" value="2" />
+        <option name="TAB_SIZE" value="2" />
+      </codeStyleSettings>
+      <codeStyleSettings language="JSON">
+        <option name="INDENT_SIZE" value="2" />
+        <option name="TAB_SIZE" value="2" />
+      </codeStyleSettings>
+    </code_scheme>
+  </component>
+</project>
