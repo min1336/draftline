@@ -1335,10 +1335,16 @@ tbody tr:hover td {
 
 .pool-card li {
   display: grid;
-  grid-template-columns: 1fr 60px 18px;
+  grid-template-columns: minmax(0, 1fr) 60px 18px;
   align-items: center;
   gap: 6px;
   font-size: 11px;
+}
+
+.pool-card li span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .pool-card li em {
