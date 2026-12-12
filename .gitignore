@@ -9,3 +9,5 @@ stl-hackathon-2026-grid-starter/
 test-results/
 playwright-report/
 *.log
+
+*.tsbuildinfo
