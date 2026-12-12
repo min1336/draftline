@@ -69,6 +69,12 @@ Reading: the middle of the distribution is well calibrated; the tails are over-c
 (predictions above 80% win 78.1% of the time). The UI never shows more than one decimal and
 pairs every probability with its neutral baseline, which is the number a coach should act on.
 
+With both teams at the same rating and a neutral draft the model returns 54.4% for the blue
+side, while the sample's observed blue win rate is 52.5%. The fitted intercept absorbs the
+sample's residual imbalances (average rating gap −0.018 in Elo/400 units, average draft gap, side
+selection), so the equal-team baseline is about two points above the raw frequency. It does not
+change any ranking or the calibration above; it is noted here so the number is not over-read.
+
 ## Known limitations
 
 1. **League coverage.** LCK, LEC, LCS, LTA North/South. No LPL, no minor leagues, no scrims.

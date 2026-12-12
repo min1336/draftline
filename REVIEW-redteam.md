@@ -142,3 +142,7 @@ and a champion index of 9999 — the board loads empty, no crash.
    in the filtered sample, which is honest but can read as "two mid laners".
 4. **Data coverage.** No LPL, no scrims, no minor leagues. The sample is named in the header and
    in the docs.
+5. **Equal-rating baseline.** With identical ratings and a neutral draft the model says 54.4% for
+   blue against a 52.5% observed blue win rate; the intercept absorbs the sample's residual
+   imbalances. Documented in the model card; it shifts no ranking and does not affect the
+   out-of-fold calibration.
