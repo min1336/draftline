@@ -12,6 +12,10 @@ Scouting & Draft Management System)**.
 
 **Live demo:** https://draftline-six-jet.vercel.app/ — no login, no API key.
 
+**Judges:** [docs/JUDGING-MAP.md](docs/JUDGING-MAP.md) is a one-page path through the app and the
+repository — the 90-second tour, the two questions the category page asks, both of its "next
+level" suggestions, and which file or screen backs each judging criterion.
+
 ---
 
 ## The problem
@@ -99,6 +103,9 @@ the part the draft actually controls. Each pick's contribution is listed in the 
 
 ![Series plan](screenshots/05-series.png)
 
+More stills for the gallery: `screenshots/gallery/` (1200 × 800, 3:2) and the print-ready dossier
+`screenshots/dossier.pdf`.
+
 ---
 
 ## Run it
@@ -128,15 +135,15 @@ Requires Node 20.19+ and Python 3.9+ with `zstandard`.
 The repository is set up as a WebStorm project, not just source files:
 
 - `.idea/` — module, code style, inspection profile, JSON/CSS handling and a champion
-  dictionary, plus **run configurations** for the dev server, unit tests, browser tests and
-  `npm run verify`, and a shell configuration that rebuilds the dataset.
-- `.junie/guidelines.md` — the rules an AI coding agent (Junie) needs to work safely in this
-  repository: never commit GRID data, keep the engine pure, never invent a rate without its
-  sample, never add Riot artwork.
+  dictionary, plus **five run configurations** (dev server, unit tests, browser tests,
+  `npm run verify`, and the Python dataset rebuild).
+- `.junie/guidelines.md` — the rules an AI coding agent (Junie) works under in this repository:
+  never commit GRID data, keep the engine pure, never invent a rate without its sample, never
+  add Riot artwork, test an engine rule and an interaction.
 
 Open the folder in WebStorm, pick a run configuration and press ▶. See
 [docs/TOOLING.md](docs/TOOLING.md) for the exact workflow and what each JetBrains feature is
-used for.
+used for; [docs/JUDGING-MAP.md](docs/JUDGING-MAP.md) maps the tooling claim to files.
 
 ---
 

@@ -1,8 +1,8 @@
 # Devpost submission — copy deck
 
-Everything below is written to be pasted into the Cloud9 × JetBrains submission form.
-Replace the three placeholders (`<LIVE_URL>`, `<REPO_URL>`, `<VIDEO_URL>`, `<BONUS_URL>`) once
-they exist. Nothing here claims a JetBrains feature the repository does not contain.
+Everything below is written to be pasted into the Cloud9 × JetBrains submission form. The two
+remaining placeholders are `<VIDEO_URL>` (the public YouTube link) and `<BONUS_URL>` (the bonus
+prize document). Nothing here claims a JetBrains feature the repository does not contain.
 
 ---
 
@@ -18,6 +18,14 @@ they exist. Nothing here claims a JetBrains feature the repository does not cont
 ## Category
 
 **Category 2 (LoL): Macro Scouting & Draft Management System**
+
+Both questions the category page names are answered in the product: pick/ban tendencies that
+repeat for an opponent (**Scout** — ban priority, first-pick dependency, player pools, each with
+its denominator), and how a staff's plan shifts in a Fearless game 3–5 (**ban/pick priority by
+game number** plus the Bo5 **Series Plan**). Both "next level" suggestions on that page are also
+built, not promised: the generated **attack plan** (data-backed counter-strategies) and the live
+**win-probability and draft-edge gauge**. `docs/JUDGING-MAP.md` maps every claim to a screen or a
+file.
 
 ## Inspiration
 
@@ -71,16 +79,20 @@ calibration, and the limitations — in the product, not only in the repo.
 
 ## JetBrains tools used
 
-- **WebStorm** — the whole project: TypeScript/React editing, the JSON schema view of the data
-  set, the CSS and run-configuration tooling. The repository ships the project (`.idea/`) with
-  run configurations for the dev server, unit tests, browser tests and `npm run verify`, plus a
-  shell configuration that rebuilds the dataset from the GRID feeds.
-- **Junie** — `.junie/guidelines.md` encodes the repository rules an AI coding agent must obey
-  (no GRID data in git, pure engine, sample size with every rate, no Riot artwork).
+- **WebStorm** — the project is a WebStorm project, not a folder of files: `.idea/` carries the
+  module with `node_modules`, `dist` and `work` excluded from indexing, the code style the source
+  is written in, an inspection profile that makes TypeScript unresolved references errors, and a
+  spelling dictionary of champion and player names. Five run configurations are committed:
+  **Draftline · dev server**, **· unit tests**, **· browser tests**, **· typecheck + build**
+  (`npm run verify`) and **Dataset · rebuild**.
+- **Junie** — `.junie/guidelines.md` is the contract an AI coding agent works under in this
+  repository: the commands, the hard rules (never commit GRID data, keep `src/engine` pure, every
+  rate carries its sample, no Riot artwork), the style, and the testing expectations. The agent
+  that built the pipeline, engine and UI worked under that file, which is why the repository has
+  a fixed shape rather than one assistant's habits.
 
-> **Before submitting, verify the tooling paragraph matches what you actually did** — see
-> `RUNBOOK.ko.md`, step 2. The repository contains everything the paragraph describes; the
-> claim is true as soon as the project is opened and run in WebStorm.
+`docs/TOOLING.md` lists each `.idea/` file, each run configuration and what it is for, so the
+tooling claim can be checked against the repository.
 
 ## Challenges
 
@@ -117,6 +129,42 @@ showing what they do not know.
 - Live GRID webhook mode for the draft room during a broadcast.
 - A shared series workspace, so the analyst and the head coach see the same board.
 
+## Methodology write-up (short — paste-ready)
+
+> Draftline asks three questions before a match: what will this opponent ban and take first,
+> what should we do on the clock now, and does our pool survive game five. All three are answered
+> from 1,705 complete drafts extracted from 745 official GRID feeds (735 series, 45 teams, 285
+> players, 156 champions, 28 patches, 2025-01 to 2026-10), and every number on screen keeps its
+> denominator.
+>
+> The feed has no role column, so roles are inferred by an EM-style solver over all 3,410
+> line-ups: each line-up takes the five-role permutation that best matches the current champion→
+> role table, and the table is re-estimated from those assignments (86.7% of line-ups admit a
+> perfect assignment; the rest are genuine flex drafts, marked as such). Draft edges come from the
+> Fearless rule itself: a 20-step board with the 2025 blue-first and 2026 red-first orders, and a
+> pool that carries between games (560 of 560 multi-game series contain no repeated pick).
+>
+> The win-probability line is a three-parameter logistic model — chronological Elo for team
+> strength plus **team-adjusted** champion strength (a champion's win surplus relative to the team
+> that picked it, shrunk toward zero). Champion strength is refitted inside every cross-validation
+> fold, so the reported accuracy is out of fold: 62.7% against a 52.5% baseline, log loss 0.644
+> against 0.692. The app shows the probability, the neutral probability of the same match-up and
+> the difference, so a staff sees what the draft did separately from who the teams are. The full
+> version, including the role solver, the suggestion weights, the calibration table and the
+> failure modes, is in `docs/METHODOLOGY.md`, `docs/MODEL_CARD.md` and in the app under **Method**.
+
+## Tooling explanation (paste-ready)
+
+> **WebStorm** is the project's IDE: the committed `.idea/` carries the module and index
+> exclusions, the code style the source follows, an inspection profile that treats TypeScript
+> unresolved references as errors, a champion/player spell-check dictionary, and five run
+> configurations (dev server, unit tests, Playwright browser tests, `npm run verify`, and the
+> Python dataset rebuild) so the whole loop runs from the Run widget without a terminal.
+> **Junie** works under `.junie/guidelines.md`, which encodes the rules the repository is built
+> to: never commit GRID data, keep `src/engine` pure and side-effect free, never print a rate
+> without its sample, never add Riot artwork, and add a unit test for an engine rule and a
+> Playwright case for an interaction. `docs/TOOLING.md` lists every file above with what it does.
+
 ## Built with
 
 `TypeScript`, `React`, `Vite`, `Node.js`, `Python`, `Vitest`, `Playwright`, `WebStorm`,
@@ -128,19 +176,25 @@ showing what they do not know.
 
 | Field | Value |
 | --- | --- |
+| Project name | Draftline |
+| Elevator pitch | A Fearless Draft command center for pro League of Legends staffs: opponent tendencies, live board, and a Bo3/Bo5 champion budget. |
+| Thumbnail (3:2) | `demo/draftline-thumbnail.png` (1200 × 800) |
+| Gallery images (3:2) | `screenshots/gallery/01-draft-room.png`, `02-scout.png`, `03-series-plan.png`, `04-method.png` |
 | Working project (website) | https://draftline-six-jet.vercel.app/ |
-| Code repository | `<REPO_URL>` (public, MIT, `LICENSE` at root) |
-| Demo video (≤ 3 min, YouTube) | `<VIDEO_URL>` |
+| Code repository | https://github.com/min1336/draftline (public, MIT, `LICENSE` at root) |
+| Demo video (≤ 3 min, YouTube **public**) | `<VIDEO_URL>` — upload `demo/draftline-demo.mp4` (2:34) as **Public**; the rules require the video to be publicly visible, so unlisted is not enough |
 | Category | Category 2 (LoL): Macro Scouting & Draft Management System |
 | Text description | "What it does" + "How we built it" + "JetBrains tools used" above |
-| Methodology write-up | `docs/METHODOLOGY.md` (also in-app under **Method**) |
-| Tooling explanation | "JetBrains tools used" above + `docs/TOOLING.md` |
-| Bonus prize: Best AI-Powered Workflow Story | `<BONUS_URL>` → `docs/AI_SHOWCASE.md` |
+| Methodology write-up | "Methodology write-up" above, long version `docs/METHODOLOGY.md` (also in-app under **Method**) |
+| Tooling explanation | "Tooling explanation" above + `docs/TOOLING.md` |
+| Bonus prize: Best AI-Powered Workflow Story | `<BONUS_URL>` → public link to `docs/AI_SHOWCASE.md` (or the same text published on Dev.to / LinkedIn) |
 
 ## Judge testing notes
 
 - The app opens on **Cloud9 Kia vs Team Liquid**. Change the opponent in the top bar to any
-  of the 45 teams in the sample (T1, Gen.G, G2, Karmine Corp, …).
+  of the 45 teams in the sample (T1, Gen.G, G2, Karmine Corp, …). For the widest dossier open
+  **T1**; the Event / Patch / Window filters in the top bar recompute every rate on that smaller
+  sample, and the confidence dots then show thin evidence instead of hiding it.
 - Press **Browse** or type in the search field to draft. **Simulate their turn** plays the
   opponent's most likely move from their own data.
 - **Replay → Real game…** loads a recorded draft from the feed; pick any entry.

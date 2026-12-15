@@ -150,7 +150,7 @@ export function ScoutView({
       </div>
 
       <section className="pool-board">
-        <SectionTitle hint="champion pool per player, filtered sample">Player pools</SectionTitle>
+        <SectionTitle hint="champion pool per player · 2025 and 2026 rosters are merged, so one role can list two players">Player pools</SectionTitle>
         <div className="pool-grid">
           {oppProfile.players.map((p) => (
             <article key={p.id} className="pool-card">

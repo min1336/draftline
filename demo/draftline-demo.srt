@@ -1,0 +1,104 @@
+1
+00:00:02,132 --> 00:00:03,619
+This is Draftline.
+
+2
+00:00:03,569 --> 00:00:16,307
+It turns 1,705 official GRID drafts — 735 series across the LCK, LEC, LCS and LTA — into the three questions a coach actually asks before a match.
+
+3
+00:00:17,742 --> 00:00:23,367
+Under Fearless, the draft is a resource game: every champion you have already picked is gone.
+
+4
+00:00:23,317 --> 00:00:27,467
+What do they ban, what do they take first, and what is left in game five?
+
+5
+00:00:28,743 --> 00:00:30,293
+Start with the dossier.
+
+6
+00:00:30,243 --> 00:00:35,193
+Team Liquid ban Yone in 41 percent of their games — 46 of 112.
+
+7
+00:00:35,193 --> 00:00:38,193
+With the first pick they take Varus eleven times.
+
+8
+00:00:38,193 --> 00:00:40,843
+And their mid's pool is three champions wide.
+
+9
+00:00:41,944 --> 00:00:45,581
+Every line carries its denominator and a confidence marker.
+
+10
+00:00:45,531 --> 00:00:50,319
+This is not a chat answer — it is a query over the sample, and you can see the sample.
+
+11
+00:00:51,547 --> 00:00:54,484
+The draft room is the same data, live.
+
+12
+00:00:54,434 --> 00:01:01,684
+This is a real Cloud9 draft against Team Liquid, loaded from the feed — all twenty decisions, exactly as they happened.
+
+13
+00:01:02,649 --> 00:01:06,336
+The gauge separates what the roster is worth from what the draft did.
+
+14
+00:01:06,286 --> 00:01:11,636
+The chip is the draft's cost or gain in points, and the final read shows which picks caused it.
+
+15
+00:01:12,752 --> 00:01:13,952
+Now our turn.
+
+16
+00:01:13,902 --> 00:01:17,164
+Type a champion, press Enter — that is the whole input.
+
+17
+00:01:17,164 --> 00:01:23,539
+Their turn can be simulated from their own recorded behaviour, so a coach rehearses the opponent instead of guessing.
+
+18
+00:01:24,751 --> 00:01:34,213
+The suggestion rail ranks by what they contest, what our player actually plays, meta presence, and the model's swing — with the reason in plain text under each name.
+
+19
+00:01:35,252 --> 00:01:40,389
+Twenty steps later the line-ups are locked, and game two starts with ten champions already spent.
+
+20
+00:01:40,339 --> 00:01:42,289
+That is Fearless, tracked for you.
+
+21
+00:01:47,755 --> 00:01:56,405
+The series plan turns that into a budget: for each role, which champion goes in which game, what they will ban, and which pool runs dry first.
+
+22
+00:01:56,355 --> 00:02:03,730
+For Cloud9 against Team Liquid, every role has enough depth for a best of five — and mid is the thinnest at thirteen champions.
+
+23
+00:02:04,856 --> 00:02:17,343
+Under the hood: a three-parameter logistic model — chronological Elo plus team-adjusted champion strength — validated out of fold at 62.7 percent against a 52.5 percent baseline.
+
+24
+00:02:17,293 --> 00:02:19,468
+The model card ships in the product.
+
+25
+00:02:20,558 --> 00:02:27,145
+One static build, no backend, no login — a WebStorm project with Junie guidelines in the repository.
+
+26
+00:02:27,095 --> 00:02:30,308
+Draftline: scout smarter, draft sharper.
+

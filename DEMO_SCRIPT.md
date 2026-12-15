@@ -1,5 +1,9 @@
 # Demo video script — 3:00 max
 
+> **The rendered cut is `demo/draftline-demo.mp4` (2:34).** Its exact beats, timecodes and
+> narration are in `demo/VO_SCRIPT.md`. The table below is the original shot list written before
+> recording; timings and a few lines changed when the capture was made, the structure did not.
+
 Record at 1440×900 (a 16:9 crop of the browser window), 30 fps, no audio other than the
 narration. Keep the mouse deliberate: one action per sentence.
 
